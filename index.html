@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在自己的节奏里向光生长 · 阶段成长地图</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #2f3a34;
+      --muted: #68756d;
+      --sage: #5c8a72;
+      --sage-soft: #e8f2ec;
+      --amber: #d98a4e;
+      --amber-soft: #fdf2e6;
+      --line: #e6dfd5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top right, #f3ece1 0%, var(--bg) 55%);
+      color: var(--ink);
+      line-height: 1.75;
+      padding: 20px 14px 56px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #fffdf9 0%, #f3f7f4 100%);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 28px rgba(47, 58, 52, 0.06);
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 4px 0 6px; font-size: 26px; color: #223029; }
+    .subtitle { color: var(--muted); font-size: 15px; margin: 0; }
+    .section {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(47, 58, 52, 0.04);
+    }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: #263930;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .letter {
+      background: #fffcf6;
+      border-left: 4px solid var(--amber);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    .interactive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .widget {
+      background: #f8fbf9;
+      border: 1px dashed #bfd5c8;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .breath-circle {
+      width: 96px;
+      height: 96px;
+      margin: 12px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, #a8d5bc 0%, #6ba386 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 1.2s ease-in-out;
+      box-shadow: 0 6px 18px rgba(92, 138, 114, 0.25);
+    }
+    .btn {
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    input[type="range"] { width: 90%; accent-color: var(--amber); margin: 10px 0; }
+    .energy-msg { font-size: 14px; color: var(--muted); min-height: 44px; }
+    .tl-item { display: flex; gap: 12px; margin-bottom: 14px; position: relative; }
+    .tl-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--sage); margin-top: 7px; flex-shrink: 0;
+    }
+    .tl-label { font-weight: 700; font-size: 14px; color: var(--sage); }
+    .tl-text { font-size: 14px; color: var(--ink); }
+    .theme-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfaf6;
+    }
+    .theme-title { font-weight: 700; margin-bottom: 10px; font-size: 15px; }
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .th-col { padding: 10px; border-radius: 10px; font-size: 13.5px; }
+    .th-col span { display: block; font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+    .th-col p { margin: 0; }
+    .th-before { background: #f5f1ec; }
+    .th-prog { background: var(--sage-soft); }
+    .th-new { background: var(--amber-soft); }
+    .strength-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .strength-pill {
+      background: var(--sage-soft);
+      color: #2b5440;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .tool-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fffdfb;
+    }
+    .tool-card summary {
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-weight: 700;
+      list-style: none;
+    }
+    .tool-when { font-size: 12.5px; font-weight: 500; color: var(--amber); }
+    .tool-how { margin-top: 10px; font-size: 14px; color: var(--ink); padding-top: 8px; border-top: 1px dashed var(--line); }
+    .outlook-list { margin: 0; padding-left: 20px; }
+    .outlook-list li { margin-bottom: 6px; font-size: 14.5px; }
+    .footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">第 11 – 20 次会谈 · 2026-09-24 至 2026-12-09</div>
+      <h1>在自己的节奏里向光生长</h1>
+      <p class="subtitle">从紧绷追赶到温柔安住，你正在找回属于自己的生活秩序</p>
+    </div>
+
+    <div class="section">
+      <h2 class="sec-title">💌 成长寄语</h2>
+      <div class="letter">这两个多月里，你走过了一段很不容易却十分扎实的旅程。从最初睡不好觉、被无力与烦躁裹挟，到后来一点点调整作息、在运动和热爱的事务里找回清醒与掌控感，你其实一直在用自己的方式默默托住自己。<br><br>你开始允许那些压在心底的难过、失落与眼泪自然流淌，也学会在喧嚣里为自己留出慢下来的空隙。现在的你，不必再用苛刻的标尺追赶完美，因为你已经拥有了看清边界、安放情绪的真实力量。</div>
+    </div>
+
+    <div class="section">
+      <h2 class="sec-title">🫧 随身情绪调节角</h2>
+      <div class="interactive-grid">
+        <div class="widget">
+          <strong>4-7-8 呼吸节律仪</strong>
+          <div id="breathCircle" class="breath-circle">准备开始</div>
+          <button id="breathBtn" class="btn" type="button">开始呼吸练习</button>
+        </div>
+        <div class="widget">
+          <strong>今日身心电量感知：<span id="energyVal">70</span>%</strong>
+          <input id="energyRange" type="range" min="10" max="100" value="70">
+          <div id="energyMsg" class="energy-msg">电量平稳，保持温和节奏即可，不必苛求满分运转。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="sec-title">🌱 咨询时间轴</h2>
+      
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-body">
+                <div class="tl-label">2026.09.24 - 10.16 · 节律重启</div>
+                <div class="tl-text">改善睡眠并坚持运动，身体活力明显回升；在视频剪辑中发挥技术优势，开始觉察烦躁背后的失落感。</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-body">
+                <div class="tl-label">2026.10.21 - 10.28 · 情感破冰</div>
+                <div class="tl-text">借助音乐意象承接对已故挚友长辈的思念，不再强行抽离感受，允许眼泪流淌并尝试用书写为思绪减负。</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-body">
+                <div class="tl-label">2026.11.04 - 11.19 · 认知延展</div>
+                <div class="tl-text">理清理性不认同与感性关爱可以共存，放下改变他人的执念，学会用做饭、运动与听音乐主动修复能量。</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-body">
+                <div class="tl-label">2026.11.25 - 12.09 · 自主松弛</div>
+                <div class="tl-text">明确个人底线与选择权，作息前移带来九分自我满足感，放下完美苛求，开始筹备更独立的生活空间。</div>
+              </div>
+            </div>
+    </div>
+
+    <div class="section">
+      <h2 class="sec-title">🧭 核心议题进展看板</h2>
+      
+            <div class="theme-card">
+              <div class="theme-title">🌿 情绪觉察与温和接纳</div>
+              <div class="theme-grid">
+                <div class="th-col th-before"><span>最初困扰</span><p>习惯用理性压抑或丢掉负面感受，遇到等待与不可控时会陷入莫名烦躁，事后容易感到空虚。</p></div>
+                <div class="th-col th-prog"><span>当前进展</span><p>能敏锐分辨害怕、失落与悲伤等不同情绪，不再急于逃避，情绪波动变得更平缓且容易消化。</p></div>
+                <div class="th-col th-new"><span>新应对模式</span><p>主动降低接纳门槛，把情绪视为提醒需求的信号，允许自己真实地感受并温柔安放。</p></div>
+              </div>
+            </div>
+            <div class="theme-card">
+              <div class="theme-title">🌿 完美主义与自我松绑</div>
+              <div class="theme-grid">
+                <div class="th-col th-before"><span>最初困扰</span><p>做事常处于要么满分投入、要么完全放弃的两极，对自己和他人节奏都有着极高且紧绷的要求。</p></div>
+                <div class="th-col th-prog"><span>当前进展</span><p>开始理解每个人各有所长，不必事事追求十全十美，能够接受过程中的即兴变化与未知可能。</p></div>
+                <div class="th-col th-new"><span>新应对模式</span><p>在重要事务上保持专注，同时给生活留出容错与留白空间，用更松弛的视角看待起伏。</p></div>
+              </div>
+            </div>
+            <div class="theme-card">
+              <div class="theme-title">🌿 边界意识与生活主权</div>
+              <div class="theme-grid">
+                <div class="th-col th-before"><span>最初困扰</span><p>面对亲友间的观念摩擦或被迫安排时容易陷入内耗，常觉得失去掌控感，只能默默忍耐。</p></div>
+                <div class="th-col th-prog"><span>当前进展</span><p>看清自己看重的原则与底线，不再执着于说服或改变他人，把精力收回到自己的生活节奏中。</p></div>
+                <div class="th-col th-new"><span>新应对模式</span><p>分清责任边界，在保留关爱的同时坚定守护个人选择权，主动规划工作与独立居住安排。</p></div>
+              </div>
+            </div>
+    </div>
+
+    <div class="section">
+      <h2 class="sec-title">✨ 内在资源库</h2>
+      <div class="strength-wrap"><span class="strength-pill">✦ 敏锐的系统洞察力与快速上手能力</span><span class="strength-pill">✦ 深度共情他人处境的细腻感知力</span><span class="strength-pill">✦ 主动调整作息与坚持运动的执行力</span><span class="strength-pill">✦ 面对复杂局面时抽丝剥茧的思考力</span><span class="strength-pill">✦ 在真实体验中不断修正自我的勇气</span></div>
+    </div>
+
+    <div class="section">
+      <h2 class="sec-title">🧰 随身工具箱（点击卡片展开做法）</h2>
+      
+            <details class="tool-card" open>
+              <summary>
+                <span class="tool-name">🧰 纸面思绪封存法</span>
+                <span class="tool-when">大脑飞速运转、睡前思绪缠绕时</span>
+              </summary>
+              <div class="tool-how">1. 准备专属纸质本子；2. 把卡住的念头或未解画面逐一写下，不必追求逻辑；3. 告诉自己它们已被安全存放，明天再处理。</div>
+            </details>
+            <details class="tool-card" >
+              <summary>
+                <span class="tool-name">🧰 微行动能量充电法</span>
+                <span class="tool-when">心情低落、觉得失去动力或被噪音烦扰时</span>
+              </summary>
+              <div class="tool-how">1. 暂停消耗精力的纠结；2. 选一件顺手的小事，如做顿饭、去运动或戴上耳机听喜欢的音乐；3. 专注当下体感，帮状态回温。</div>
+            </details>
+            <details class="tool-card" >
+              <summary>
+                <span class="tool-name">🧰 睡前减法与晨间慢时光</span>
+                <span class="tool-when">感觉生活节奏太赶、身心疲惫时</span>
+              </summary>
+              <div class="tool-how">1. 睡前固定时段放下手机，十点半左右上床休息；2. 早起留出十到十五分钟不赶任务；3. 静心阅读或散步，让大脑先清零再出发。</div>
+            </details>
+    </div>
+
+    <div class="section">
+      <h2 class="sec-title">🔭 下一步展望</h2>
+      <ul class="outlook-list"><li>在独立居住与新工作协作中，练习稳步守护个人边界</li><li>延续手写记录习惯，把一闪而过的领悟沉淀为内在资源</li><li>平衡深度投入与规律留白，避免过度疲惫打乱现有节奏</li></ul>
+    </div>
+
+    <div class="footer">本页面为阶段性咨询成长私密复盘卡片 · 愿你在自己的节奏里从容生长</div>
+  </div>
+
+  <script>
+    (function () {
+      var circle = document.getElementById('breathCircle');
+      var btn = document.getElementById('breathBtn');
+      var timer = null;
+      var running = false;
+      var phases = [
+        { text: '吸气 4s', scale: 'scale(1.25)', sec: 4 },
+        { text: '屏息 7s', scale: 'scale(1.25)', sec: 7 },
+        { text: '慢呼 8s', scale: 'scale(0.9)', sec: 8 }
+      ];
+      function runPhase(idx) {
+        if (!running) return;
+        var p = phases[idx % phases.length];
+        circle.textContent = p.text;
+        circle.style.transform = p.scale;
+        timer = setTimeout(function () { runPhase(idx + 1); }, p.sec * 1000);
+      }
+      btn.addEventListener('click', function () {
+        running = !running;
+        if (running) {
+          btn.textContent = '暂停练习';
+          runPhase(0);
+        } else {
+          clearTimeout(timer);
+          btn.textContent = '开始呼吸练习';
+          circle.textContent = '已暂停';
+          circle.style.transform = 'scale(1)';
+        }
+      });
+
+      var range = document.getElementById('energyRange');
+      var valEl = document.getElementById('energyVal');
+      var msgEl = document.getElementById('energyMsg');
+      range.addEventListener('input', function () {
+        var v = parseInt(range.value, 10);
+        valEl.textContent = v;
+        if (v <= 35) {
+          msgEl.textContent = '低电量模式：今天允许自己把日程降噪，先完成一件最微小、能让自己舒服的小事。';
+        } else if (v <= 70) {
+          msgEl.textContent = '电量平稳：保持自己的配速推进日常，累了随时给自己留 5 分钟呼吸空隙。';
+        } else {
+          msgEl.textContent = '状态充盈：可以顺势去尝试一件在意但平时略微犹豫的小行动，享受这份流动感。';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
